@@ -1,5 +1,4 @@
-import { Card, Typography, Button } from "antd";
-import { Link } from "react-router-dom";
+import { Card, Typography } from "antd";
 import { useEffect, useRef } from "react";
 import katex from "katex";
 
@@ -10,7 +9,7 @@ function Home() {
 
   useEffect(() => {
     katex.render(
-      "\\text{Selling Price} = \\text{Cost Price} + (\\text{Cost Price} \\times \\frac{\\text{Markup}}{100})",
+      "\\text{Profit/Loss \\%} = \\frac{\\text{Selling Price}-\\text{Cost Price}}{\\text{Cost Price}} \\times 100\\%",
       formulaRef.current,
       {
         throwOnError: false,
@@ -19,38 +18,25 @@ function Home() {
   }, []);
 
   return (
-    <Card title="Profit Calculator Formula">
-      <Title level={3}>Profit Formula</Title>
+    <Card>
+      <Title level={2}>Profit / Loss Formula</Title>
 
       <div
         ref={formulaRef}
         style={{
-          fontSize: "22px",
-          marginBottom: "20px",
+          fontSize: "28px",
+          margin: "30px 0",
+          textAlign: "center",
         }}
       />
 
       <Paragraph>
-        Example
+        สูตรเปอร์เซ็นต์กำไรหรือขาดทุน
       </Paragraph>
 
       <Paragraph>
-        Cost Price = 100
+        = (ราคาขาย - ราคาทุน) ÷ ราคาทุน × 100%
       </Paragraph>
-
-      <Paragraph>
-        Markup = 20%
-      </Paragraph>
-
-      <Paragraph>
-        Selling Price = 120
-      </Paragraph>
-
-      <Link to="/calculate">
-        <Button type="primary">
-          Go To Calculate
-        </Button>
-      </Link>
     </Card>
   );
 }
